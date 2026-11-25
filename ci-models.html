@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCD Group · CI models</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">UCD</span>UCD Group</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Team &amp; progress</a>
+        <a href="research.html">Interviews</a>
+        <a href="stakeholders.html">Stakeholders</a>
+        <a href="diary.html">Night trips</a>
+        <a href="ci-models.html" aria-current="page">CI models</a>
+        <a href="prototypes.html">Prototypes</a>
+        <a href="wizard.html">Wizard of Oz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page page-wide">
+    <header class="hero">
+      <p class="eyebrow">Data analysis &amp; synthesis</p>
+      <h1 class="hero-title">Contextual Inquiry models</h1>
+      <p class="hero-lead">
+        We modelled each of the 12 student interviews (P1–P12) as a flow model and a cultural model,
+        then combined them into one consolidated model of each kind. Labels show which participants each point comes from.
+        Red boxes (⚡) are breakdowns. Click a model to open it full size.
+      </p>
+      <nav class="wz-jump" aria-label="Models">
+        <a class="pill" href="#flow">Flow model</a>
+        <a class="pill" href="#cultural">Cultural model</a>
+      </nav>
+    </header>
+
+    <section class="section" id="flow">
+      <header class="header">
+        <p class="eyebrow">Consolidated · 12 students</p>
+        <h2 class="section-title">Flow model</h2>
+      </header>
+      <p class="wz-summary">Who and what students rely on to get around: the artifacts they use, the places and times they travel, and the people involved.</p>
+      <a class="ci-main" href="images/ci/flow-model-consolidated.png" target="_blank" rel="noopener">
+        <img src="images/ci/flow-model-consolidated.png" alt="Consolidated flow model of 12 students: artifacts, places and times, people and roles, with breakdowns" loading="lazy">
+      </a>
+      <h3 class="wz-sub">Main breakdowns</h3>
+      <ul class="stake-list ci-points">
+        <li><b>Night gap:</b> no public transport at that hour, too far or scary, so it's a taxi, Uber or car (P1 P3 P4 P5 P6 P9 P10 P12).</li>
+        <li><b>The phone battery runs out</b> (P1 P3 P4 P5 P6 P7 P8 P10 P12); no mobile data (P3 P4 P6 P7).</li>
+        <li><b>The pass doesn't cover the night ride</b> (P4 P6 P9 partial fit; P5 doesn't use it).</li>
+        <li><b>Buses and trams are late, or early so you miss them</b> (P1 P2 P3 P8 P11).</li>
+        <li><b>Far-out homes are cut off at night</b> (P4 P5).</li>
+      </ul>
+      <details class="wz-session ci-each">
+        <summary><span class="wz-session-id">Each participant</span><span class="wz-session-sub">12 individual flow models</span></summary>
+        <div class="ci-grid" data-kind="flow"></div>
+      </details>
+    </section>
+
+    <section class="section wz-round" id="cultural">
+      <header class="header">
+        <p class="eyebrow">Consolidated · 12 students</p>
+        <h2 class="section-title">Cultural model</h2>
+      </header>
+      <p class="wz-summary">The influences on students' choices: friends, the city at night, money, time, safety and habit, and how students push back.</p>
+      <a class="ci-main" href="images/ci/cultural-model-consolidated.png" target="_blank" rel="noopener">
+        <img src="images/ci/cultural-model-consolidated.png" alt="Consolidated cultural model of 12 students: influences, pushback and breakdowns" loading="lazy">
+      </a>
+      <h3 class="wz-sub">Main breakdowns</h3>
+      <ul class="stake-list ci-points">
+        <li><b>Night safety and availability beat cheap, free or green</b>, so it's a taxi, Uber or car (P1 P3 P4 P5 P6 P9 P10 P12).</li>
+        <li><b>Suspicion of green tools:</b> greenwashing, unfair, tracking and data, feeling judged.</li>
+        <li><b>Change is seen as others' job:</b> the city, operators, society (P2, P5–P12).</li>
+        <li><b>Planners' picture of night travel doesn't match students' lives</b> (P3 P5 P6 P9); women's sense of safety is unseen (P3).</li>
+        <li><b>Footprint felt, not known:</b> 7 say no, 4 "a feeling", only P2 "roughly in numbers".</li>
+      </ul>
+      <details class="wz-session ci-each">
+        <summary><span class="wz-session-id">Each participant</span><span class="wz-session-sub">12 individual cultural models</span></summary>
+        <div class="ci-grid" data-kind="cultural"></div>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".ci-grid").forEach((grid) => {
+      const kind = grid.dataset.kind;
+      for (let i = 1; i <= 12; i++) {
+        const src = "images/ci/" + kind + "-model-P" + i + ".png";
+        const a = document.createElement("a");
+        a.className = "ci-thumb";
+        a.href = src;
+        a.target = "_blank";
+        a.rel = "noopener";
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = kind + " model of participant P" + i;
+        img.loading = "lazy";
+        const label = document.createElement("span");
+        label.textContent = "P" + i;
+        a.append(img, label);
+        grid.append(a);
+      }
+    });
+  </script>
+</body>
+</html>
