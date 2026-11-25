@@ -806,3 +806,47 @@ select.input { cursor: pointer; }
   line-height: 1.45;
 }
 .hunt strong { font-weight: 800; }
+
+/* Prototypes page */
+.proto-open { flex: none; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; text-decoration: none; }
+.proto-open:hover { filter: brightness(1.1); }
+.proto-desc { max-width: 720px; margin: -8px 0 20px; color: var(--muted); line-height: 1.6; }
+.proto-frame { border-radius: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+.proto-frame iframe { display: block; width: 100%; border: 0; }
+.proto-pdf iframe { height: 820px; background: #525659; }
+.proto-web iframe { height: 920px; background: #f2f5f8; }
+@media (max-width: 780px) {
+  .proto-pdf iframe { height: 640px; }
+  .proto-web iframe { height: 760px; }
+}
+
+/* Wizard of Oz page */
+.wz-jump { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+.wz-jump .pill { padding: 8px 16px; font-size: 14px; color: var(--text); text-decoration: none; }
+.wz-jump .pill:hover { background: var(--surface-hover); }
+.wz-note { max-width: 760px; margin: 0 0 16px; padding: 14px 18px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); line-height: 1.55; }
+.wz-summary, .wz-text { max-width: 760px; margin: 0 0 16px; color: var(--muted); line-height: 1.6; }
+.wz-facts { margin: 8px 0 8px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.wz-sub { margin: 40px 0 14px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.wz-mini { margin: 24px 0 10px; color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.wz-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+.wz-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
+.wz-table th, .wz-table td { padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.5; border-bottom: 1px solid var(--border); }
+.wz-table th { background: var(--elevated); color: var(--muted); font-size: 12px; font-weight: 600; }
+.wz-table tbody tr:last-child td { border-bottom: 0; }
+.wz-table td:first-child { font-weight: 600; }
+.wz-qa td:first-child { width: 38%; color: var(--muted); font-weight: 500; }
+.wz-completion { min-width: 480px; }
+.wz-completion td { text-align: center; }
+.wz-completion td:first-child { text-align: left; }
+.wz-completion tbody tr:last-child td { background: var(--elevated); font-weight: 700; }
+.sev { text-align: center !important; font-weight: 800; }
+.sev-3 { color: #ff6b6b; }
+.sev-2 { color: var(--warn); }
+.sev-1 { color: var(--muted); }
+.wz-session { margin-top: 10px; padding: 0 20px; border-radius: 10px; background: var(--surface); }
+.wz-session[open] { padding-bottom: 20px; }
+.wz-session summary { display: flex; gap: 12px; align-items: baseline; padding: 16px 0; cursor: pointer; flex-wrap: wrap; }
+.wz-session-id { font-weight: 800; font-size: 17px; }
+.wz-session-sub { color: var(--muted); font-size: 14px; }
+.wz-round + .wz-round { padding-top: 56px; border-top: 1px solid var(--border); }

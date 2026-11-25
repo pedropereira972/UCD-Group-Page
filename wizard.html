@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCD Group · Wizard of Oz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">UCD</span>UCD Group</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Team &amp; progress</a>
+        <a href="research.html">Interviews</a>
+        <a href="stakeholders.html">Stakeholders</a>
+        <a href="diary.html">Night trips</a>
+        <a href="prototypes.html">Prototypes</a>
+        <a href="wizard.html" aria-current="page">Wizard of Oz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Evaluation</p>
+      <h1 class="hero-title">Wizard of Oz tests</h1>
+      <p class="hero-lead">
+        How students got on with Night Shuttle Vote. A teammate (the Wizard) played the system by hand,
+        so we could test voting, notifications and the shuttle before building them. One round per prototype;
+        participants are described, never named.
+      </p>
+      <nav class="wz-jump" id="jump" aria-label="Rounds"></nav>
+    </header>
+
+    <div id="rounds"></div>
+  </main>
+
+  <script src="wizard.js?v=2"></script>
+  <script>
+    function make(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    function table(cols, rows, className) {
+      const wrap = make("div", "wz-scroll");
+      const t = make("table", "wz-table " + (className || ""));
+      const head = make("tr");
+      cols.forEach((c) => head.append(make("th", "", c)));
+      const thead = make("thead");
+      thead.append(head);
+      t.append(thead);
+      const body = make("tbody");
+      rows.forEach((r) => {
+        const tr = make("tr");
+        r.forEach((cell, i) => {
+          const td = make("td", "", cell === "" ? "" : String(cell));
+          if (cols[i] === "Severity") td.className = "sev sev-" + cell;
+          tr.append(td);
+        });
+        body.append(tr);
+      });
+      t.append(body);
+      wrap.append(t);
+      return wrap;
+    }
+
+    function list(items, tag) {
+      const el = make(tag, "stake-list");
+      items.forEach((t) => el.append(make("li", "", t)));
+      return el;
+    }
+
+    function sub(text) { return make("h3", "wz-sub", text); }
+
+    function session(s) {
+      const d = make("details", "wz-session");
+      const sum = make("summary");
+      sum.append(make("span", "wz-session-id", s.id));
+      if (s.sub) sum.append(make("span", "wz-session-sub", s.sub));
+      d.append(sum);
+      d.append(make("h4", "wz-mini", "Tasks"));
+      d.append(table(["Task", "Completed?", "Time (min)", "Notes"], s.tasks));
+      d.append(make("h4", "wz-mini", "Problems observed"));
+      d.append(table(["Screen", "What happened", "Quote", "Severity", "Idea to fix"], s.problems));
+      d.append(make("h4", "wz-mini", "Debrief answers"));
+      d.append(table(["Question", "Answer"], s.debrief, "wz-qa"));
+      return d;
+    }
+
+    function round(r) {
+      const sec = make("section", "section wz-round");
+      sec.id = r.id;
+
+      const head = make("header", "header");
+      head.append(make("p", "eyebrow", r.eyebrow), make("h2", "section-title", r.title));
+      sec.append(head);
+      if (r.note) sec.append(make("p", "wz-note", r.note));
+      sec.append(make("p", "wz-summary", r.summary));
+
+      const facts = make("dl", "facts wz-facts");
+      r.facts.forEach(([k, v]) => {
+        const row = make("div");
+        row.append(make("dt", "", k), make("dd", "", v));
+        facts.append(row);
+      });
+      sec.append(facts);
+
+      sec.append(sub("Method"), make("p", "wz-text", r.method));
+      sec.append(make("h4", "wz-mini", "What the Wizard simulated"), list(r.wizard, "ul"));
+
+      sec.append(sub("Tasks"), table(["Task", "Scenario read to the participant", "Screens", "Success means"], r.tasks));
+      sec.append(sub("Participants"), table(r.participantCols, r.participants));
+
+      sec.append(sub("Results"), make("p", "wz-text", r.resultText));
+      sec.append(make("h4", "wz-mini", "Task completion (✓ without help · H with help · ✗ not completed)"));
+      sec.append(table(["", "Task 1: Vote", "Task 2: Shuttle runs", "Task 3: Didn't fill"],
+        r.completion.concat([["Total"].concat(r.totals)]), "wz-completion"));
+
+      sec.append(make("h4", "wz-mini", "Top problems (severity 1 = minor, 2 = slows down, 3 = blocks)"));
+      sec.append(table(["Problem", "Screen", "Participants", "Severity", "Example quote"], r.problems));
+
+      sec.append(make("h4", "wz-mini", "What worked well"), list(r.worked, "ul"));
+      sec.append(make("h4", "wz-mini", "Debrief highlights"), table(["Question", "Across participants"], r.debrief, "wz-qa"));
+      sec.append(sub("Key insights"), list(r.insights, "ol"));
+
+      if (r.comparison) {
+        sec.append(sub("Compared with round 1"),
+          table(["Round 1 problem", "Change in this prototype", "Result"], r.comparison));
+      }
+      if (r.next) sec.append(sub("Changes before the next test"), list(r.next, "ol"));
+
+      sec.append(sub("Session records"));
+      r.sessions.forEach((s) => sec.append(session(s)));
+      return sec;
+    }
+
+    const jump = document.getElementById("jump");
+    ROUNDS.forEach((r) => {
+      const a = make("a", "pill", r.eyebrow.split(" · ")[1]);
+      a.href = "#" + r.id;
+      jump.append(a);
+    });
+    document.getElementById("rounds").append(...ROUNDS.map(round));
+  </script>
+</body>
+</html>
