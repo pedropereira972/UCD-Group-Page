@@ -244,32 +244,53 @@ const shareCard = (key, title, text, live) => `<div class="share">
 const btn = (label, go, cls = '', extra = '') => `<button class="btn ${cls}" ${go ? `data-go="${go}"` : ''} ${extra}>${label}</button>`;
 
 /* ---------------- maps (drawn after the Penpot illustrations) ---------------- */
-const mapBase = `<rect width="350" height="270" fill="#13233a"/>
-  <g fill="#1a2b44"><rect x="20" y="20" width="90" height="60" rx="6"/><rect x="130" y="10" width="80" height="50" rx="6"/><rect x="240" y="30" width="90" height="60" rx="6"/>
-  <rect x="20" y="120" width="70" height="80" rx="6"/><rect x="150" y="110" width="110" height="60" rx="6"/><rect x="280" y="120" width="60" height="70" rx="6"/>
-  <rect x="30" y="220" width="100" height="50" rx="6"/><rect x="190" y="210" width="120" height="60" rx="6"/></g>
-  <g fill="#22385a"><rect x="0" y="95" width="350" height="10"/><rect x="0" y="195" width="350" height="10"/><rect x="110" y="0" width="10" height="270"/><rect x="262" y="0" width="10" height="270"/></g>`;
+/* Street grid: H = y of east-west streets, V = x of north-south streets. Routes only use street centrelines. */
+const streets = (w, h, H, V) => {
+  const R = 12, g = 7, xs = [-30, ...V, w + 30], ys = [-30, ...H, h + 30];
+  let blocks = '';
+  for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) {
+    const x0 = xs[i] + R / 2 + g, x1 = xs[i + 1] - R / 2 - g, y0 = ys[j] + R / 2 + g, y1 = ys[j + 1] - R / 2 - g;
+    if (x1 - x0 > 90 && (i + j) % 2 === 0) { const m = (x0 + x1) / 2; blocks += `<rect x="${x0}" y="${y0}" width="${m - 5 - x0}" height="${y1 - y0}" rx="6"/><rect x="${m + 5}" y="${y0}" width="${x1 - m - 5}" height="${y1 - y0}" rx="6"/>`; }
+    else if (y1 - y0 > 70) { const m = (y0 + y1) / 2; blocks += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${m - 5 - y0}" rx="6"/><rect x="${x0}" y="${m + 5}" width="${x1 - x0}" height="${y1 - m - 5}" rx="6"/>`; }
+    else blocks += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="6"/>`;
+  }
+  const roads = H.map(y => `<rect x="0" y="${y - R / 2}" width="${w}" height="${R}"/>`).join('') + V.map(x => `<rect x="${x - R / 2}" y="0" width="${R}" height="${h}"/>`).join('');
+  return `<rect width="${w}" height="${h}" fill="#13233a"/><g fill="#1a2b44">${blocks}</g><g fill="#22385a">${roads}</g>`;
+};
 const pill = (x, y, w, text, bg, col, icon) => `<g><rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="${bg}"/>
   ${icon ? `<g transform="translate(${x + 8},${y + 5}) scale(.58)" stroke="${col}" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</g>` : ''}
   <text x="${x + (icon ? 26 : 10)}" y="${y + 16}" font-size="12" font-weight="700" fill="${col}" font-family="Inter,sans-serif">${text}</text></g>`;
-const mapPickup = (walk) => `<div class="map"><svg viewBox="0 0 350 270" width="100%" height="270">${mapBase}
-  <polyline points="70,230 110,170 120,105 150,78 190,78" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-  <polyline points="190,78 265,45 330,20" fill="none" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="150" cy="78" r="5" fill="#0a1524" stroke="#fff" stroke-width="2.5"/><circle cx="190" cy="78" r="5" fill="#0a1524" stroke="#fff" stroke-width="2.5"/>
-  <circle cx="265" cy="40" r="15" fill="#2ec4b6"/><g transform="translate(256,31) scale(.75)" stroke="#0a1524" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${P.bus}</g>
-  ${pill(160, 52, 80, 'Pickup', '#ffd36a', '#0a1524', 'bus')}
-  ${pill(125, 147, 66, walk, '#0a1524', '#eaf0fa', 'walk')}
-  <circle cx="70" cy="230" r="18" fill="#5b8cff" opacity=".25"/><circle cx="70" cy="230" r="8" fill="#5b8cff" stroke="#fff" stroke-width="3"/></svg></div>`;
-const mapJourney = `<div class="map" style="height:200px"><svg viewBox="0 0 350 200" width="100%" height="200">${mapBase}
-  <polyline points="30,170 115,100 155,100 200,100 300,30" fill="none" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="115" cy="100" r="6" fill="#0a1524" stroke="#fff" stroke-width="3"/><circle cx="200" cy="100" r="6" fill="#0a1524" stroke="#fff" stroke-width="3"/>
-  <circle cx="300" cy="30" r="6" fill="#0a1524" stroke="#ffd36a" stroke-width="3"/>
-  <circle cx="158" cy="100" r="15" fill="#2ec4b6"/><g transform="translate(149,91) scale(.75)" stroke="#0a1524" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${P.bus}</g></svg></div>`;
-const mapBus = `<div class="map"><svg viewBox="0 0 350 270" width="100%" height="270">${mapBase}
-  <polyline points="60,60 115,98 115,200 225,200 240,215" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="60" cy="60" r="18" fill="#5b8cff" opacity=".25"/><circle cx="60" cy="60" r="8" fill="#5b8cff" stroke="#fff" stroke-width="3"/>
-  ${pill(125, 140, 66, '11 min', '#0a1524', '#eaf0fa', 'walk')}
-  ${pill(200, 222, 92, '208 stop', '#ffd36a', '#0a1524', 'bus')}</svg></div>`;
+const line = (pts, col, w, extra = '') => `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+const you = (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="#5b8cff" opacity=".25"/><circle cx="${x}" cy="${y}" r="8" fill="#5b8cff" stroke="#fff" stroke-width="3"/>`;
+const van = (x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="#2ec4b6" stroke="#0a1524" stroke-width="3"/><g transform="translate(${x - 9},${y - 9}) scale(.75)" stroke="#0a1524" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${P.bus}</g>`;
+const stop = (x, y, col, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0a1524" stroke="${col}" stroke-width="3"/>`;
+const svgMap = (w, h, body) => `<div class="map" style="height:${h}px"><svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="xMidYMid slice">${body}</svg></div>`;
+
+/* Pickup: you walk along the streets to the pickup; the shuttle comes in along the streets from the north-east. */
+const mapPickup = (walk) => svgMap(350, 270, `${streets(350, 270, [58, 148, 232], [78, 190, 292])}
+  ${line('350,58 190,58 190,148 150,148', '#2ec4b6', 4)}
+  ${line('34,232 78,232 78,148 150,148', '#fff', 3)}
+  ${van(250, 58)}
+  <circle cx="150" cy="148" r="8" fill="#ffd36a" stroke="#0a1524" stroke-width="3"/>
+  ${pill(102, 112, 80, 'Pickup', '#ffd36a', '#0a1524', 'bus')}
+  ${pill(90, 178, 64, walk, '#0a1524', '#eaf0fa', 'walk')}
+  ${you(34, 232)}`);
+
+/* Journey: the route runs along the streets; the part already driven is solid, the rest is faded. */
+const mapJourney = svgMap(350, 200, `${streets(350, 200, [50, 140], [78, 190, 292])}
+  ${line('78,95 78,50 190,50 190,140 292,140 292,50 330,50', '#2ec4b6', 4, 'opacity=".45"')}
+  ${line('30,140 78,140 78,95', '#2ec4b6', 4)}
+  <circle cx="30" cy="140" r="6" fill="#5d7193" stroke="#0a1524" stroke-width="3"/>
+  ${stop(134, 50, '#fff')}${stop(330, 50, '#8a9bb8')}${stop(241, 140, '#ffd36a', 8)}
+  ${van(78, 95)}`);
+
+/* Night bus: walk along the streets from where you are to the 208 stop. */
+const mapBus = svgMap(350, 270, `${streets(350, 270, [58, 148, 232], [78, 190, 292])}
+  ${line('40,58 78,58 78,148 190,148 190,232 240,232', '#fff', 3)}
+  <circle cx="240" cy="232" r="8" fill="#ffd36a" stroke="#0a1524" stroke-width="3"/>
+  ${pill(90, 92, 66, '11 min', '#0a1524', '#eaf0fa', 'walk')}
+  ${pill(200, 194, 92, '208 stop', '#ffd36a', '#0a1524', 'bus')}
+  ${you(40, 58)}`);
 
 /* ---------------- screens ---------------- */
 const SCREENS = {
