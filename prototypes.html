@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <header class="topbar">
@@ -32,7 +32,8 @@
       <p class="hero-lead">
         Night Shuttle Vote: students vote for a shared night shuttle home after the Metro closes.
         It runs only if enough people vote, and there are other ways home ready if it doesn't.
-        We built it in two rounds: a low-fidelity paper prototype first, then a mid-fidelity interactive one.
+        We built it in three rounds: a low-fidelity paper prototype, a mid-fidelity interactive one,
+        and a high-fidelity version designed in Penpot and built as a web app.
       </p>
     </header>
 
@@ -68,6 +69,24 @@
       </p>
       <div class="proto-frame proto-web">
         <iframe src="prototypes/mid-fi.html" title="Night Shuttle Vote mid-fidelity interactive prototype" loading="lazy"></iframe>
+      </div>
+    </section>
+    <section class="section" id="hi-fi">
+      <header class="header header-row">
+        <div>
+          <p class="eyebrow">Round 3 · High fidelity</p>
+          <h2 class="section-title">Final prototype</h2>
+        </div>
+        <a class="proto-open" href="prototypes/hi-fi.html" target="_blank" rel="noopener">Open full screen ↗</a>
+      </header>
+      <p class="proto-desc">
+        Our final design, made in Penpot after two rounds of Wizard of Oz tests and built here as a web app
+        with the same screens and flow. Vote for the 02:30 shuttle, or suggest your own time. Then, as the Wizard,
+        use <strong>Facilitator controls</strong> to send the “Shuttle confirmed” or “won't run” notification
+        and follow either path home.
+      </p>
+      <div class="proto-frame proto-web proto-tall">
+        <iframe src="prototypes/hi-fi.html" title="Night Shuttle Vote high-fidelity prototype" loading="lazy"></iframe>
       </div>
     </section>
   </main>

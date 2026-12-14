@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1524">
+<title>Night Shuttle Vote · Hi-fi prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1524; --card:#13233a; --card2:#16294a; --line:#22385a; --tile:#1a2c52;
+  --text:#eaf0fa; --muted:#8a9bb8; --white:#fff;
+  --yellow:#ffd36a; --yellow-bg:#3a3214; --teal:#2ec4b6; --teal-bg:#123b3a;
+  --blue:#8fb2ff; --blue-bg:#1a2c52; --red:#ff8a80; --red-bg:#3a1a1e; --red-text:#ffc2bc;
+  --plate:#2b5bd7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#050b14;color:var(--text);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+svg{display:block;flex:none}
+
+/* ---------- stage: phone + facilitator panel ---------- */
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:40px;padding:32px 20px}
+.phone{position:relative;width:390px;height:844px;border-radius:52px;background:var(--bg);overflow:hidden;
+  box-shadow:0 0 0 10px #16243a,0 0 0 11px #2a3d5c,0 40px 90px rgba(0,0,0,.6)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;animation:in .22s ease}
+.screen.back{animation:inback .22s ease}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes inback{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.status{height:50px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 24px 0;font-weight:600;font-size:15px;color:#fff}
+.battery{width:24px;height:12px;border-radius:4px;background:#fff}
+.content{flex:1;overflow-y:auto;padding:8px 20px 20px;scrollbar-width:none}
+.content::-webkit-scrollbar{display:none}
+.footer{flex:none;padding:12px 20px 34px;display:flex;flex-direction:column;gap:12px}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#fff;pointer-events:none;z-index:5}
+
+/* ---------- type ---------- */
+h1{font-size:26px;font-weight:800;line-height:1.2;color:#fff;letter-spacing:-.01em}
+h1.h24{font-size:24px}
+.sub{font-size:15px;color:var(--muted);line-height:1.45;margin-top:6px}
+.label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 12px}
+.muted{color:var(--muted)} .t12{font-size:12px} .t13{font-size:13px} .t14{font-size:14px}
+.b{font-weight:700} .sb{font-weight:600}
+
+/* ---------- top row ---------- */
+.toprow{display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px;min-height:40px}
+.iconbtn{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.iconbtn:hover{border-color:var(--muted)}
+
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.y{background:var(--yellow-bg);color:var(--yellow)} .chip.t{background:var(--teal-bg);color:var(--teal)}
+.chip.bl{background:var(--blue-bg);color:var(--blue)} .chip.r{background:var(--red-bg);color:var(--red)}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card + .card{margin-top:12px}
+.card.sel{border-color:var(--yellow)}
+.card.tap{display:block;width:100%;transition:border-color .15s}
+.card.tap:hover{border-color:#3a5683}
+.card.dashed{border:1.5px dashed #3a5683;background:transparent}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.route{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--text)}
+.tile{width:32px;height:32px;border-radius:10px;background:var(--tile);display:grid;place-items:center;flex:none}
+.tile.y{background:var(--yellow-bg)} .tile.t{background:var(--teal-bg)} .tile.r{background:var(--red-bg)}
+.tile.l{width:40px;height:40px;border-radius:12px}
+.meta{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:500;color:var(--muted);flex-wrap:wrap}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.info{display:flex;gap:12px;background:var(--blue-bg);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:500;color:var(--blue);line-height:1.45}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:12px 0 10px}
+.bar i{display:block;height:100%;border-radius:3px}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:14px;background:var(--yellow);color:var(--bg);font-weight:700;font-size:15px;text-align:center}
+.btn:hover{filter:brightness(1.05)}
+.btn.teal{background:var(--teal)}
+.btn.dark{background:var(--card);border:1px solid var(--line);color:var(--text)}
+.link{display:block;width:100%;text-align:center;font-size:13px;font-weight:600;color:var(--muted);padding:2px}
+.link:hover{color:var(--text)}
+
+/* ---------- radios, toggles ---------- */
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.radio.on{border:0;background:var(--yellow)}
+.toggle{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle.on{background:var(--teal)} .toggle.on::after{left:21px}
+.pill-on{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:999px;background:var(--bg);color:var(--teal);font-size:11px;font-weight:600}
+.pill-on::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill-on.off{color:var(--muted)}
+
+/* ---------- specific ---------- */
+.search{display:flex;align-items:center;gap:12px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:0 14px;width:100%;font-size:15px;font-weight:500;color:var(--muted)}
+.tabs{flex:none;display:flex;justify-content:space-around;background:#0e1b2e;border-top:1px solid var(--line);padding:12px 0 32px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--muted);width:100px}
+.tabs button.on{color:var(--yellow)}
+.list .item{display:flex;align-items:center;gap:14px;padding:12px 16px;width:100%}
+.list .item + .item{border-top:1px solid var(--line)}
+.plate{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 10px 0 6px;border-radius:5px;background:#fff;color:var(--bg);font-weight:800;font-size:14px;letter-spacing:.06em}
+.plate::before{content:"";width:9px;height:16px;border-radius:2px;background:var(--plate)}
+.share{background:var(--teal-bg);border:1px solid var(--teal);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;margin-top:16px}
+.avatars{display:flex;gap:6px}
+.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--bg)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.steps .st{display:flex;gap:14px;padding:6px 0}
+.st .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.bigtime{font-size:22px;font-weight:800;color:#fff}
+.center{text-align:center}
+.hero-ico{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;margin:28px auto 18px}
+.stars{display:flex;justify-content:center;gap:10px;margin:14px 0 10px}
+.stars button{padding:2px}
+.map{position:relative;height:270px;border-radius:16px;overflow:hidden;background:#13233a}
+.lock{background:linear-gradient(#0e1b30,#0c1a2e)}
+.lock .date{font-size:17px;font-weight:600;text-align:center;margin-top:26px}
+.lock .clock{font-size:88px;font-weight:700;color:#fff;text-align:center;letter-spacing:-.02em;line-height:1.05}
+.notif{display:block;width:100%;background:rgba(40,60,95,.55);border-radius:18px;padding:12px 14px;margin-top:12px}
+.notif:hover{background:rgba(50,72,112,.7)}
+.appico{width:20px;height:20px;border-radius:6px;background:var(--yellow);display:grid;place-items:center}
+.stoplist .s{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:14px;font-weight:600}
+.toast{position:absolute;left:20px;right:20px;bottom:104px;background:#22385a;color:var(--text);font-size:13px;font-weight:500;padding:12px 14px;border-radius:12px;z-index:9;animation:in .2s ease}
+
+/* ---------- facilitator panel ---------- */
+.panel{width:290px;align-self:center;font-family:Inter,system-ui,sans-serif}
+.panel h2{font-size:22px;font-weight:800;color:#fff;margin-bottom:8px}
+.panel p{font-size:13px;color:var(--muted);line-height:1.55}
+.panel details{margin-top:20px;background:#0e1b2e;border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--text)}
+.panel .grp{margin-top:14px}
+.panel .grp b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.panel .pbtn{display:block;width:100%;padding:9px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text);margin-top:6px}
+.panel .pbtn:hover{border-color:var(--yellow)}
+.panel select{width:100%;padding:9px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:13px}
+.panel .back{display:inline-block;margin-top:16px;font-size:13px;color:var(--yellow);text-decoration:none}
+
+@media (max-width:760px){
+  .stage{padding:0;display:block}
+  .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+  .panel{width:auto;padding:24px 20px 40px}
+  .panel .intro{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="phone" aria-live="polite"></div>
+  <aside class="panel">
+    <div class="intro">
+      <h2>Night Shuttle Vote</h2>
+      <p>High-fidelity prototype, round 3. Built from our Penpot design. Tap through it as a student would: it's Friday, 00:45, you're in Bairro Alto and live in Areeiro.</p>
+    </div>
+    <details open>
+      <summary>Facilitator controls (Wizard of Oz)</summary>
+      <div class="grp"><b>After the vote</b>
+        <button class="pbtn" data-fac="confirmed">Send “Shuttle confirmed” notification</button>
+        <button class="pbtn" data-fac="notrun">Send “The shuttle won't run” notification</button>
+      </div>
+      <div class="grp"><b>Jump to a screen</b>
+        <select id="jump" aria-label="Jump to a screen"></select>
+      </div>
+      <div class="grp"><button class="pbtn" data-fac="reset">Restart the prototype</button></div>
+    </details>
+    <a class="back" href="../prototypes.html">← Back to all prototypes</a>
+  </aside>
+</div>
+
+<script>
+'use strict';
+/* ---------------- icons (Lucide-style, 24×24, stroke) ---------------- */
+const P = {
+  chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  checkSq:'<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  nav:'<path d="M3 11 22 2l-9 19-2-8-8-2z"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  bus:'<path d="M8 6v6M15 6v6M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
+  home:'<path d="M3 10 12 3l9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  pencil:'<path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>',
+  phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+  cardi:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
+  car:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  walk:'<circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 2v5"/><path d="m7 11 3-3 4 1 2 3"/><path d="M12 14 10.5 9"/>',
+  star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
+};
+const ic = (n, c = 'currentColor', s = 18, w = 2, fill = 'none') =>
+  `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const Y = 'var(--yellow)', T = 'var(--teal)', M = 'var(--muted)', B = 'var(--blue)', R = 'var(--red)', TX = 'var(--text)';
+
+/* ---------------- state ---------------- */
+const fresh = () => ({
+  stack: [], screen: 'start', voted: false,
+  time: '02:30', suggested: false, suggestPick: '04:00',
+  drop: 'Praça do Areeiro', backup: 'shuttle', remind: true, pay: 'navegante',
+  shareMain: true, shareBackup: true, rating: 0,
+  trip: 'main', // main shuttle or backup shuttle
+});
+let S = fresh();
+
+const minus60 = t => { const [h, m] = t.split(':').map(Number); const n = (h * 60 + m - 60 + 1440) % 1440; return `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`; };
+const deadline = () => minus60(S.time);
+const now = () => (S.suggested ? '00:48' : '00:47');
+const DROPS = [['Saldanha', 14], ['Praça do Areeiro', 2], ['Alvalade', 11]];
+const dropWalk = () => (DROPS.find(d => d[0] === S.drop) || DROPS[1])[1];
+const votes = () => S.time === '02:30' ? 11 : S.time === '03:00' ? (S.voted ? 7 : 6) : (S.voted ? 1 : 0);
+const enough = () => votes() >= 10;
+
+/* ---------------- building blocks ---------------- */
+const back = (go) => `<button class="iconbtn" ${go ? `data-go="${go}"` : 'data-back'} aria-label="Back">${ic('chevL', TX, 18)}</button>`;
+const topRow = (go, right = '') => `<div class="toprow">${back(go)}${right}</div>`;
+const tabs = (on) => `<nav class="tabs">
+  <button class="${on === 't' ? 'on' : ''}" data-go="${S.voted ? 'home' : 'start'}">${ic('moon', on === 't' ? Y : M, 20)}Tonight</button>
+  <button class="${on === 'v' ? 'on' : ''}" data-act="myvotes">${ic('checkSq', M, 20)}My votes</button>
+  <button data-act="soon">${ic('user', M, 20)}Profile</button></nav>`;
+const searchBox = `<button class="search" data-go="search">${ic('search', M, 18)}Where are you going?</button>`;
+const greet = (bell) => `<div class="between" style="margin:10px 0 18px"><div><div class="t13 muted" style="font-weight:500">Good evening, Rita</div><h1 class="h24" style="margin-top:4px">Getting home tonight?</h1></div>
+  ${bell ? `<button class="iconbtn" data-go="notif" data-set="outcome:notrun" aria-label="Notifications">${ic('bell', TX, 18)}</button>` : ''}</div>`;
+const nearby = `<div class="label">Leaving soon near you</div>
+  <div class="card"><div class="between"><div class="route">Cais do Sodré ${ic('chevR', M, 14)} Alvalade</div><div class="b" style="color:#fff">02:15</div></div>
+    <div class="between" style="margin-top:12px"><span class="chip t">Shuttle confirmed</span><span class="t12 muted" style="font-weight:500">9 min walk · €3.50</span></div></div>
+  <div class="card"><div class="between"><div class="route">Bairro Alto ${ic('chevR', M, 14)} Benfica</div><div class="b" style="color:#fff">03:00</div></div>
+    <div class="between" style="margin-top:12px"><span class="chip bl">Votes 4 of 10</span><span class="t12 muted" style="font-weight:500">2 min walk · €3</span></div></div>`;
+const plate = p => `<span class="plate">${p}</span>`;
+const shareCard = (key, title, text, live) => `<div class="share">
+  <div class="avatars"><span class="avatar" style="background:var(--yellow)">M</span><span class="avatar" style="background:var(--blue)">I</span></div>
+  <div style="flex:1"><div class="t14 b" style="color:#fff">${title}</div><div class="t12" style="font-weight:500;margin-top:2px">${text}</div></div>
+  ${live ? '<span class="pill-on">LIVE</span>' : `<button class="pill-on ${S[key] ? '' : 'off'}" data-toggle="${key}" aria-pressed="${S[key]}">${S[key] ? 'On' : 'Off'}</button>`}</div>`;
+const btn = (label, go, cls = '', extra = '') => `<button class="btn ${cls}" ${go ? `data-go="${go}"` : ''} ${extra}>${label}</button>`;
+
+/* ---------------- maps (drawn after the Penpot illustrations) ---------------- */
+const mapBase = `<rect width="350" height="270" fill="#13233a"/>
+  <g fill="#1a2b44"><rect x="20" y="20" width="90" height="60" rx="6"/><rect x="130" y="10" width="80" height="50" rx="6"/><rect x="240" y="30" width="90" height="60" rx="6"/>
+  <rect x="20" y="120" width="70" height="80" rx="6"/><rect x="150" y="110" width="110" height="60" rx="6"/><rect x="280" y="120" width="60" height="70" rx="6"/>
+  <rect x="30" y="220" width="100" height="50" rx="6"/><rect x="190" y="210" width="120" height="60" rx="6"/></g>
+  <g fill="#22385a"><rect x="0" y="95" width="350" height="10"/><rect x="0" y="195" width="350" height="10"/><rect x="110" y="0" width="10" height="270"/><rect x="262" y="0" width="10" height="270"/></g>`;
+const pill = (x, y, w, text, bg, col, icon) => `<g><rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="${bg}"/>
+  ${icon ? `<g transform="translate(${x + 8},${y + 5}) scale(.58)" stroke="${col}" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</g>` : ''}
+  <text x="${x + (icon ? 26 : 10)}" y="${y + 16}" font-size="12" font-weight="700" fill="${col}" font-family="Inter,sans-serif">${text}</text></g>`;
+const mapPickup = (walk) => `<div class="map"><svg viewBox="0 0 350 270" width="100%" height="270">${mapBase}
+  <polyline points="70,230 110,170 120,105 150,78 190,78" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="190,78 265,45 330,20" fill="none" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="150" cy="78" r="5" fill="#0a1524" stroke="#fff" stroke-width="2.5"/><circle cx="190" cy="78" r="5" fill="#0a1524" stroke="#fff" stroke-width="2.5"/>
+  <circle cx="265" cy="40" r="15" fill="#2ec4b6"/><g transform="translate(256,31) scale(.75)" stroke="#0a1524" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${P.bus}</g>
+  ${pill(160, 52, 80, 'Pickup', '#ffd36a', '#0a1524', 'bus')}
+  ${pill(125, 147, 66, walk, '#0a1524', '#eaf0fa', 'walk')}
+  <circle cx="70" cy="230" r="18" fill="#5b8cff" opacity=".25"/><circle cx="70" cy="230" r="8" fill="#5b8cff" stroke="#fff" stroke-width="3"/></svg></div>`;
+const mapJourney = `<div class="map" style="height:200px"><svg viewBox="0 0 350 200" width="100%" height="200">${mapBase}
+  <polyline points="30,170 115,100 155,100 200,100 300,30" fill="none" stroke="#2ec4b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="115" cy="100" r="6" fill="#0a1524" stroke="#fff" stroke-width="3"/><circle cx="200" cy="100" r="6" fill="#0a1524" stroke="#fff" stroke-width="3"/>
+  <circle cx="300" cy="30" r="6" fill="#0a1524" stroke="#ffd36a" stroke-width="3"/>
+  <circle cx="158" cy="100" r="15" fill="#2ec4b6"/><g transform="translate(149,91) scale(.75)" stroke="#0a1524" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${P.bus}</g></svg></div>`;
+const mapBus = `<div class="map"><svg viewBox="0 0 350 270" width="100%" height="270">${mapBase}
+  <polyline points="60,60 115,98 115,200 225,200 240,215" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="60" cy="60" r="18" fill="#5b8cff" opacity=".25"/><circle cx="60" cy="60" r="8" fill="#5b8cff" stroke="#fff" stroke-width="3"/>
+  ${pill(125, 140, 66, '11 min', '#0a1524', '#eaf0fa', 'walk')}
+  ${pill(200, 222, 92, '208 stop', '#ffd36a', '#0a1524', 'bus')}</svg></div>`;
+
+/* ---------------- screens ---------------- */
+const SCREENS = {
+  start: { name: '00 Tonight – before voting', time: () => '00:47', render: () => `
+    <div class="content">${greet(false)}${searchBox}${nearby}</div>${tabs('t')}` },
+
+  search: { name: '02 Search', time: now, render: () => `
+    <div class="content">${topRow()}<h1>Plan your trip</h1><p class="sub">We'll show shuttles that leave near you.</p>
+      <div class="card sel" style="margin-top:16px;padding:12px 14px">
+        <div class="row"><span class="tile t l">${ic('nav', T, 18)}</span><div><div class="t12 muted sb" style="font-size:11px">From</div><div class="sb" style="font-size:15px;margin-top:2px">Current location · Rua da Rosa</div></div></div>
+        <div class="divider" style="margin:12px 0"></div>
+        <div class="row"><span class="tile y l">${ic('pin', Y, 18)}</span><div><div class="muted sb" style="font-size:11px">To</div><div class="b" style="font-size:15px;color:#fff;margin-top:2px">Areeiro</div></div></div></div>
+      <div class="label">Suggestions</div>
+      <div class="card list" style="padding:0">
+        ${[['pin', 'Praça do Areeiro', 'Areeiro, Lisboa'], ['bus', 'Areeiro (Metro)', 'Green line station'], ['pin', 'Av. de Roma', 'Areeiro, Lisboa']].map(([i, a, b]) =>
+          `<button class="item" data-go="results">${ic(i, M, 20)}<div style="flex:1"><div class="sb" style="font-size:15px">${a}</div><div class="t12 muted" style="font-weight:500;margin-top:2px">${b}</div></div>${ic('chevR', M, 16)}</button>`).join('')}</div>
+      <div class="label">Saved</div>
+      <button class="card tap" data-go="results"><div class="row"><span class="tile l">${ic('home', B, 18)}</span><div><div class="sb" style="font-size:15px">Home</div><div class="t12 muted" style="font-weight:500;margin-top:2px">Praça do Areeiro, Areeiro</div></div></div></button>
+    </div><div class="footer">${btn('Show shuttles', 'results')}</div>` },
+
+  results: { name: '03 Results', time: now, render: () => {
+    const dep = (t, chip, cls, pct, color, text, go) => `<button class="card tap" ${go ? `data-act="pick" data-time="${t}"` : 'data-act="full"'}>
+      <div class="between"><span class="bigtime">${t}</span><span class="chip ${cls}">${chip}</span></div>
+      <div class="bar"><i style="width:${pct}%;background:${color}"></i></div><div class="t12 muted" style="font-weight:500">${text}</div></button>`;
+    return `<div class="content">${topRow()}<h1>Shuttles to Areeiro</h1><p class="sub">From Bairro Alto · tonight</p>
+      <div class="info" style="margin-top:14px;padding:10px 14px">${ic('users', B, 18)}<span>15 seats per shuttle · it runs once 10 people vote</span></div>
+      <p class="sub" style="margin:14px 0 10px">From Camões Square · 3 min walk · €3</p>
+      ${dep('02:00', 'Full', 'r', 98, 'var(--red)', '15 of 15 seats · join the waiting list (2 ahead)', false)}
+      ${dep('02:30', 'Enough votes', 'y', 72, 'var(--yellow)', '11 of 15 seats · waiting for a driver', true)}
+      ${dep('03:00', 'Collecting votes', 'bl', 38, 'var(--blue)', '6 of 15 seats · needs 4 more votes by 02:00', true)}
+      <p class="sub" style="margin:16px 0 10px">Also stops at Praça do Areeiro</p>
+      <div class="card"><div class="between"><div class="row" style="gap:10px"><span class="bigtime">02:15</span><span class="chip t">Shuttle confirmed</span></div><span class="b" style="color:var(--yellow);font-size:15px">€3.50</span></div>
+        <div class="route" style="margin-top:10px">Cais do Sodré ${ic('chevR', M, 14)} Alvalade</div>
+        <div class="meta" style="margin-top:6px;font-size:13px"><span>${ic('pin', M, 14)}Cais do Sodré</span><span>${ic('walk', M, 14)}9 min</span></div>
+        <div class="bar"><i style="width:85%;background:var(--teal)"></i></div><div class="t12 muted" style="font-weight:500">13 of 15 seats · driver confirmed</div></div>
+      <button class="card tap dashed" style="margin-top:12px" data-go="suggest"><div class="row"><span class="tile y l">${ic('plus', Y, 18)}</span><div><div class="sb" style="font-size:15px">Suggest another time</div><div class="t12 muted" style="font-weight:500;margin-top:2px">Others nearby can vote for it too</div></div></div></button>
+    </div>`; } },
+
+  suggest: { name: '05b Suggest a time', time: () => '00:48', render: () => {
+    const opt = (t) => { const on = S.suggestPick === t; return `<button class="card tap ${on ? 'sel' : ''}" data-set="suggestPick:${t}">
+      <div class="between"><div class="row"><span class="radio ${on ? 'on' : ''}"></span><span class="bigtime">${t}</span></div>${on ? '<span class="chip y">Your pick</span>' : ''}</div>
+      <div class="bar"><i style="width:${on ? 6 : 0}%;background:var(--yellow)"></i></div>
+      <div class="t12 muted" style="font-weight:500">${on ? `Needs 10 votes by ${minus60(t)} · 15 seats` : 'Nobody has suggested this time yet'}</div></button>`; };
+    return `<div class="content">${topRow()}<h1>Suggest a time</h1><p class="sub">Bairro Alto → Praça do Areeiro</p>
+      <div class="info" style="margin:16px 0 12px">${ic('users', B, 18)}<span class="sb">Pick a time that isn't listed. It runs if 10 people vote at least an hour before. Students near Bairro Alto will see it and can vote too.</span></div>
+      ${['03:30', '04:00', '04:30'].map(opt).join('')}</div>
+      <div class="footer">${btn(`Suggest ${S.suggestPick}`, null, '', 'data-act="suggestGo"')}</div>`; } },
+
+  drop: { name: '04 Choose drop-off', time: now, render: () => `
+    <div class="content">${topRow()}<h1>Where should we drop you?</h1><p class="sub">Bairro Alto → Areeiro · ${S.time}</p>
+      <div style="margin-top:16px">${DROPS.map(([n, w]) => { const on = S.drop === n; return `<button class="card tap ${on ? 'sel' : ''}" data-set="drop:${n}">
+        <div class="row" style="align-items:flex-start"><span class="radio ${on ? 'on' : ''}" style="margin-top:2px"></span><div><div class="b" style="font-size:15px">${n}</div>
+        <div class="meta" style="margin-top:4px"><span>${ic('walk', M, 13)}${w} min walk to Areeiro</span></div>
+        ${n === 'Praça do Areeiro' ? '<span class="chip y" style="margin-top:8px">Matches your search</span>' : ''}</div></div></button>`; }).join('')}</div>
+      <div class="info" style="margin-top:16px">${ic('alert', B, 16)}<span>We picked the stop closest to the place you searched. Walking times are from the stop to Areeiro.</span></div>
+    </div><div class="footer">${btn('Continue', 'backup')}</div>` },
+
+  backup: { name: '06 Backup plan', time: now, render: () => {
+    const o = (k, icon, title, text, rec) => { const on = S.backup === k; return `<button class="card tap ${on ? 'sel' : ''}" data-set="backup:${k}">
+      <div class="row" style="align-items:flex-start"><span class="tile l ${on ? 'y' : ''}">${ic(icon, on ? Y : M, 18)}</span>
+      <div style="flex:1"><div class="b" style="font-size:15px">${title}</div>${rec ? '<span class="chip t" style="margin-top:6px">Recommended</span>' : ''}
+      <div class="t12 muted" style="font-weight:500;margin-top:6px;line-height:1.45">${text}</div></div><span class="radio ${on ? 'on' : ''}"></span></div></button>`; };
+    return `<div class="content">${topRow()}<h1>If it doesn't run</h1><p class="sub">At ${deadline()} we'll know. Choose what we do for you if the shuttle isn't confirmed.</p>
+      <div style="margin-top:16px">${o('shuttle', 'bus', 'Join another shuttle', 'We hold you a seat on a confirmed shuttle that stops near Areeiro.', true)}
+      ${o('bus', 'nav', 'Show me the night bus', 'Nearest stop, walking time and next departure, in the app.', false)}
+      <div class="card" style="margin-top:12px;padding:12px 14px"><div class="between"><div><div class="t14 sb">Remind me at ${deadline()}</div><div class="t12 muted" style="font-weight:500;margin-top:2px">Even if nothing changes</div></div>
+        <button class="toggle ${S.remind ? 'on' : ''}" data-toggle="remind" aria-label="Remind me" aria-pressed="${S.remind}"></button></div></div>
+      <div class="row t12 sb" style="color:var(--teal);margin-top:14px;gap:6px">${ic('shield', T, 14)}If it doesn't run, you pay nothing.</div></div></div>
+      <div class="footer">${btn('Continue', 'review')}</div>`; } },
+
+  review: { name: '07 Review', time: now, render: () => {
+    const r = (icon, lab, val, go) => `<button class="item" data-go="${go}"><span class="tile">${ic(icon, M, 16)}</span><div style="flex:1"><div class="muted sb" style="font-size:11px">${lab}</div><div class="b t14" style="margin-top:2px">${val}</div></div>
+      <span class="row t12 b" style="color:var(--yellow);gap:5px">${ic('pencil', Y, 13)}Edit</span></button>`;
+    return `<div class="content">${topRow()}<h1>Check your vote</h1><p class="sub">Tap any row to change it.</p>
+      <div class="card list" style="padding:0;margin-top:16px">
+        ${r('pin', 'Pickup', 'Camões Square · 3 min walk', 'results')}
+        ${r('home', 'Drop-off', S.drop, 'drop')}
+        ${r('clock', 'Departure', `${S.time} tonight`, S.suggested ? 'suggest' : 'results')}
+        ${r('bus', 'If it doesn’t run', S.backup === 'shuttle' ? 'Join another shuttle' : 'Show me the night bus', 'backup')}
+        ${r('users', 'Travelling with', 'Just me', 'review')}</div>
+      <button class="card tap dashed" style="margin-top:12px" data-act="soon"><div class="row"><span class="tile y">${ic('plus', Y, 16)}</span><div><div class="t14 sb">Vote together with friends</div><div class="t12 muted" style="font-weight:500;margin-top:2px">Your group counts as one booking</div></div></div></button>
+      <div class="card" style="margin-top:12px"><div class="between"><span class="sb" style="font-size:15px">Shuttle seat</span><span style="font-weight:800;font-size:15px;color:#fff">€3.00</span></div>
+        <div class="t12 sb" style="color:var(--teal);margin-top:6px">Held now · charged only if the shuttle runs</div></div></div>
+      <div class="footer">${btn('Continue', 'pay')}</div>`; } },
+
+  pay: { name: '08 Payment details', time: now, render: () => {
+    const o = (k, icon, title, text) => { const on = S.pay === k; return `<button class="card tap ${on ? 'sel' : ''}" data-set="pay:${k}">
+      <div class="row"><span class="tile l ${on ? 'y' : ''}">${ic(icon, on ? Y : M, 18)}</span><div style="flex:1"><div class="b" style="font-size:15px">${title}</div><div class="t12 muted" style="font-weight:500;margin-top:2px">${text}</div></div><span class="radio ${on ? 'on' : ''}"></span></div></button>`; };
+    return `<div class="content">${topRow()}<h1>Payment details</h1><p class="sub">We hold €3 now. It's released if the shuttle doesn't run.</p>
+      <div class="label" style="margin-top:16px">Pay with</div>
+      ${o('navegante', 'ticket', 'Navegante student pass', 'Linked · charged to your pass account')}${o('mbway', 'phone', 'MB WAY', '•••• 912')}${o('visa', 'cardi', 'Visa', '•••• 4821')}
+      <div style="background:var(--red-bg);border-radius:12px;padding:12px 14px;margin-top:16px"><div class="row t13 b" style="color:var(--red);gap:6px">${ic('alert', R, 15)}No-show rule</div>
+        <div class="t13" style="color:var(--red-text);font-weight:500;margin-top:6px;line-height:1.45">If you don't board within 3 minutes of departure, your seat goes to the waiting list and the €3 isn't refunded. Cancel free until ${deadline()}.</div></div>
+      <div class="between" style="margin-top:20px"><span class="t14 sb muted">Total if it runs</span><span class="bigtime">€3.00</span></div></div>
+      <div class="footer" style="padding-bottom:26px">${btn('Hold €3 and vote', null, '', 'data-act="vote"')}<div class="t13 sb muted center">By continuing you accept the no-show rule and terms.</div></div>`; } },
+
+  voted: { name: '09 Vote submitted', time: now, render: () => {
+    const st = (state, title, text, tcol) => `<div class="st"><span class="ico" style="${state === 'done' ? 'background:var(--teal)' : state === 'now' ? 'border:2px solid var(--yellow)' : 'border:2px solid var(--muted)'}">
+      ${state === 'done' ? ic('check', '#0a1524', 14, 3) : state === 'now' ? '<span class="dot" style="background:var(--yellow)"></span>' : ''}</span>
+      <div><div class="t14 b" style="color:${state === 'todo' ? 'var(--muted)' : 'var(--text)'}">${title}</div><div class="t12" style="font-weight:500;color:${tcol || 'var(--muted)'};margin-top:2px">${text}</div></div></div>`;
+    const ok = enough();
+    return `<div class="content"><div class="hero-ico" style="background:var(--teal-bg);border-radius:50%;margin-top:14px">${ic('check', T, 32)}</div>
+      <h1 class="center">Your vote is in</h1><p class="sub center" style="font-size:14px">This is not a confirmed ride yet. We'll tell you by ${deadline()} whether the shuttle runs.</p>
+      <div class="card steps" style="margin-top:18px;padding:12px 16px">
+        ${st('done', 'Vote counted', `${now()} · seat held for you`)}
+        ${ok ? st('done', 'Enough votes', `${votes()} people · it can run`) : st('now', 'Collecting votes', `${votes()} of 10 · needs ${10 - votes()} more by ${deadline()}`, 'var(--yellow)')}
+        ${ok ? st('now', 'Waiting for a driver', `Usually confirmed by ${deadline()}`, 'var(--yellow)') : st('todo', 'Waiting for a driver', `Usually confirmed by ${deadline()}`)}
+        ${st('todo', 'Pickup at Camões Square', `${S.time} · 3 min walk`)}</div>
+      <button class="card tap" style="margin-top:12px" data-act="share"><div class="row"><span class="tile">${ic('users', B, 16)}</span><div style="flex:1"><div class="t14 sb">Going with friends?</div><div class="t12 muted" style="font-weight:500;margin-top:2px">Send them the link so they vote too</div></div>${ic('share', TX, 18)}</div></button></div>
+      <div class="footer">${btn('Done', 'home')}</div>`; } },
+
+  home: { name: '01 Tonight', time: now, render: () => {
+    const ok = enough();
+    return `<div class="content">${greet(ok)}${searchBox}<div class="label">Your vote</div>
+      <button class="card tap ${ok ? 'sel' : ''}" data-act="myvotes">
+        <div class="between"><span class="chip ${ok ? 'y' : 'bl'}">${ok ? 'Enough votes' : 'Collecting votes'}</span><span class="bigtime">${S.time}</span></div>
+        <div class="route" style="font-size:16px;margin-top:10px">Bairro Alto ${ic('chevR', M, 14)} Areeiro</div>
+        <div class="meta" style="font-size:13px;margin-top:6px"><span>${ic('pin', M, 14)}Camões Square</span><span>${ic('walk', M, 14)}3 min</span><span>${ic('ticket', M, 14)}€3</span></div>
+        <div class="bar" style="margin-top:14px"><i style="width:${Math.round(votes() / 15 * 100)}%;background:${ok ? 'var(--yellow)' : 'var(--blue)'}"></i></div>
+        <div class="between t12"><span class="sb">Seats: ${votes()} of 15 taken</span><span class="muted" style="font-weight:500">Runs from 10 votes</span></div>
+        <div class="row t13" style="align-items:flex-start;margin-top:12px;background:${ok ? 'var(--yellow-bg)' : 'var(--blue-bg)'};color:${ok ? 'var(--yellow)' : 'var(--blue)'};border-radius:10px;padding:10px 12px;font-weight:500;line-height:1.45">
+          ${ic('alert', ok ? Y : B, 15)}<span>${ok ? 'Enough votes, but not confirmed yet. We’ll notify you as soon as a driver accepts.' : `Needs ${10 - votes()} more votes by ${deadline()}. Others near Bairro Alto can see it and vote too.`}</span></div></button>
+      ${nearby}</div>${tabs('t')}`; } },
+
+  notif: { name: '10 Notification', time: () => '01:31', lock: true, render: () => {
+    const run = S.outcome !== 'notrun';
+    const n = (when, title, text, go) => `<button class="notif" ${go ? `data-go="${go}"` : ''}><div class="between"><div class="row" style="gap:8px"><span class="appico">${ic('bus', '#0a1524', 13, 2.4)}</span><span class="t12 sb muted" style="letter-spacing:.04em">NIGHT SHUTTLE VOTE</span></div><span class="t12 muted" style="font-weight:500">${when}</span></div>
+      <div class="b" style="font-size:16px;color:#fff;margin-top:8px">${title}</div><div class="t14" style="margin-top:4px;line-height:1.45">${text}</div></button>`;
+    return `<div class="content lock"><div class="date">Saturday, 12 December</div><div class="clock">01:31</div><div style="margin-top:44px">
+      ${run ? n('now', 'Shuttle confirmed · 02:30', 'A driver accepted. Meet at Camões Square (3 min walk). White Mercedes van, plate AB-12-CD.', 'confirmed')
+            : n('now', 'The 02:30 shuttle won’t run', 'No driver accepted, so your €3 hold is released. Your backup seat on the 02:15 shuttle is held until 01:45.', 'notrun')}
+      ${n('44 min ago', 'Enough votes for 02:30', '11 people voted. Now waiting for a driver.')}</div></div>
+      <div class="footer lock"><div class="t13 muted center" style="font-weight:500">Tap a notification to open</div></div>`; } },
+
+  confirmed: { name: '11 Shuttle confirmed', time: () => '01:31', render: () => `
+    <div class="content">${topRow('home', '<span class="chip t">Shuttle confirmed</span>')}<h1>You’re going home at 02:30</h1><p class="sub">A driver accepted. Your seat is booked.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="between"><div class="row" style="align-items:flex-start;gap:12px"><span class="dot" style="background:var(--yellow);margin-top:12px"></span><div><div class="muted sb" style="font-size:11px">Pickup</div><div class="b" style="font-size:15px;margin-top:2px">Camões Square</div></div></div><span class="b" style="font-size:15px">02:30</span></div>
+        <div class="between" style="margin-top:12px"><div class="row" style="align-items:flex-start;gap:12px"><span class="dot" style="background:var(--teal);margin-top:12px"></span><div><div class="muted sb" style="font-size:11px">Drop-off</div><div class="b" style="font-size:15px;margin-top:2px">${S.drop}</div></div></div><span class="b" style="font-size:15px">02:52</span></div>
+        <div class="divider"></div>
+        <div class="row" style="align-items:flex-start"><span class="tile l">${ic('car', B, 18)}</span><div><div class="b" style="font-size:15px">White Mercedes Sprinter</div><div class="t12 muted" style="font-weight:500;margin:4px 0 8px">Look for the yellow Night Shuttle sign</div>${plate('AB-12-CD')}</div></div>
+        <div class="row t12 sb" style="color:var(--teal);margin-top:14px;gap:6px">${ic('shield', T, 14)}Driver Carlos · licensed operator · ★ 4.9</div>
+        <div class="row t12 muted" style="font-weight:500;margin-top:10px;gap:6px">${ic('ticket', M, 14)}Seat 7 of 15 · your €3 hold is now charged</div></div>
+      ${shareCard('shareMain', 'Share your trip live', 'Mum and Inês see you from pickup to home')}</div>
+    <div class="footer" style="padding-bottom:26px">${btn('Show me the pickup', null, '', 'data-act="pickup" data-trip="main"')}<button class="link" data-act="release">Can’t make it? Release your seat</button></div>` },
+
+  pickup: { name: '12 Pickup', time: () => S.trip === 'main' ? '02:24' : '02:06', render: () => {
+    const m = S.trip === 'main';
+    return `<div class="content">${topRow(null, `<span class="chip t">Expected in ${m ? 6 : 9} min</span>`)}${mapPickup(m ? '3 min' : '9 min')}
+      <h1 class="h24" style="margin-top:18px">Meet at ${m ? 'Camões Square' : 'Cais do Sodré'}</h1>
+      <p class="sub" style="font-size:14px">${m ? 'By the bus stop on Rua do Loreto, opposite the statue.' : 'At the taxi rank outside the station.'} Look for the yellow Night Shuttle sign.</p>
+      <div class="card" style="margin-top:16px"><div class="row" style="align-items:flex-start"><span class="tile l">${ic('car', B, 18)}</span><div style="flex:1"><div class="b" style="font-size:15px">${m ? 'White Mercedes Sprinter' : 'White Ford Transit'}</div><div class="t12 muted" style="font-weight:500;margin:4px 0 8px">Driver ${m ? 'Carlos · ★ 4.9' : 'Rui · ★ 4.8'}</div>${plate(m ? 'AB-12-CD' : '77-NX-21')}</div>
+        <a class="iconbtn" style="background:var(--teal-bg);border:0" href="#" data-act="call" aria-label="Call the driver"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div></div></div>
+      <div class="footer">${btn('I’m on board', 'journey')}</div>`; } },
+
+  journey: { name: '13 Your journey', time: () => S.trip === 'main' ? '02:38' : '02:27', render: () => {
+    const m = S.trip === 'main';
+    const stops = m ? [['Camões Square', 'Picked up 02:31', 'p'], ['Saldanha', '02:46'], ['Praça do Areeiro', '02:52 · your stop', 'y'], ['Alvalade', '02:58']]
+                    : [['Cais do Sodré', 'Picked up 02:15', 'p'], ['Saldanha', '02:35'], ['Praça do Areeiro', '02:41 · your stop', 'y'], ['Alvalade', '02:47']];
+    return `<div class="content">${topRow(null, '<span class="chip t">On the way</span>')}${mapJourney}
+      <div class="between" style="margin-top:18px"><h1 class="h24">Arriving ${m ? '02:52' : '02:41'}</h1>${plate(m ? 'AB-12-CD' : '77-NX-21')}</div>
+      <p class="t13 muted" style="font-weight:500;margin-top:4px">14 min · 1 stop before yours</p>
+      <div class="card stoplist" style="margin-top:14px;padding:8px 16px">${stops.map(([n, t, k]) => `<div class="s"><span class="dot" style="background:${k === 'y' ? 'var(--yellow)' : k === 'p' ? '#5d7193' : '#fff'};width:8px;height:8px"></span>
+        <span style="flex:1;color:${k === 'y' ? 'var(--yellow)' : k === 'p' ? 'var(--muted)' : 'var(--text)'};font-weight:${k === 'y' ? 800 : 600}">${n}</span><span class="t13" style="color:${k === 'y' ? 'var(--yellow)' : 'var(--muted)'};font-weight:600">${t}</span></div>`).join('')}</div>
+      ${shareCard(null, 'Sharing your trip live', 'Mum and Inês can see where you are', true)}</div>
+      <div class="footer">${btn('I’m home', 'safe', 'teal')}</div>`; } },
+
+  safe: { name: '14 Home safe', time: () => S.trip === 'main' ? '02:53' : '02:42', render: () => `
+    <div class="content center"><div class="hero-ico" style="background:var(--teal-bg)">${ic('home', T, 30)}</div>
+      <h1>Home safe, Rita</h1><p class="sub" style="font-size:14px">Arrived ${S.trip === 'main' ? '02:53' : '02:42'}. Live sharing has stopped and Mum and Inês were told you’re home.</p>
+      <div class="card" style="margin-top:18px"><div class="b" style="font-size:15px">How was your ride?</div>
+        <div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-set="rating:${i}" aria-label="${i} star${i > 1 ? 's' : ''}">${ic('star', i <= S.rating ? Y : M, 26, 1.8, i <= S.rating ? 'var(--yellow)' : 'none')}</button>`).join('')}</div>
+        <div class="t12 muted" style="font-weight:500">${S.rating ? 'Thanks for rating your ride' : 'Tap a star to rate'}</div></div>
+      <div class="card" style="margin-top:12px;text-align:left"><div class="row"><span class="tile t l">${ic('leaf', T, 18)}</span><div><div class="t14 b">One van instead of 11 cars</div><div class="t12 muted" style="font-weight:500;margin-top:2px">You shared tonight’s ride with 10 other students.</div></div></div></div></div>
+    <div class="footer" style="padding-bottom:26px">${btn('Done', null, '', 'data-act="restart"')}<button class="link" data-act="soon">Report a problem</button></div>` },
+
+  notrun: { name: '15 Not confirmed', time: () => '01:31', render: () => `
+    <div class="content">${topRow('start', '<span class="chip r">Not running</span>')}<span class="tile r" style="width:44px;height:44px;border-radius:12px">${ic('alert', R, 22)}</span>
+      <h1 class="h24" style="margin-top:14px">The 02:30 shuttle won’t run tonight</h1>
+      <p class="sub">There were enough votes, but no driver accepted by 01:30. Your €3 hold has been released.</p>
+      <div class="card sel" style="margin-top:16px">
+        <div class="row t13 b" style="color:var(--yellow);gap:6px">${ic('shield', Y, 15)}Your backup is ready</div>
+        ${S.backup === 'shuttle' ? `
+        <div class="between" style="margin-top:10px"><div class="route">Cais do Sodré ${ic('chevR', M, 14)} Alvalade</div><span style="font-weight:800;color:#fff;font-size:15px">02:15</span></div>
+        <div class="t12 sb" style="color:var(--teal);margin-top:6px">Stops at Praça do Areeiro, next to where you’re going</div>
+        <div class="meta" style="margin-top:8px"><span>${ic('walk', M, 13)}9 min to pickup</span><span>${ic('users', M, 13)}2 seats left</span><span>${ic('ticket', M, 13)}€3.50</span></div>
+        <div class="row t12 sb" style="color:var(--yellow);margin-top:10px;gap:6px">${ic('clock', Y, 14)}Seat held for you until 01:45</div>` : `
+        <div class="between" style="margin-top:10px"><div class="route">Night bus 208 · Carris</div><span style="font-weight:800;color:#fff;font-size:15px">02:05</span></div>
+        <div class="t12 sb" style="color:var(--teal);margin-top:6px">Goes to Areeiro · your Navegante pass covers it</div>
+        <div class="meta" style="margin-top:8px"><span>${ic('walk', M, 13)}11 min to the stop</span><span>${ic('clock', M, 13)}then 02:35</span></div>`}</div></div>
+    <div class="footer">${btn('Use my backup', null, '', 'data-act="useBackup"')}${btn('See other ways home', 'other', 'dark')}</div>` },
+
+  other: { name: '16 Other ways home', time: () => '01:32', render: () => `
+    <div class="content">${topRow()}<h1>Other ways home</h1><p class="sub">To ${S.drop} · from Bairro Alto</p>
+      <div class="card" style="margin-top:16px"><div class="row" style="align-items:flex-start"><span class="tile y l">${ic('bus', Y, 18)}</span>
+        <div style="flex:1"><div class="between"><span class="b" style="font-size:15px">Shuttle · 02:15</span><span class="chip t">Shuttle confirmed</span></div><div class="t12 muted" style="font-weight:500;margin-top:3px">Cais do Sodré → Alvalade</div></div></div>
+        <div class="meta" style="margin-top:12px"><span>${ic('walk', M, 13)}9 min</span><span>${ic('home', M, 13)}stops at Areeiro</span><span>${ic('ticket', M, 13)}€3.50</span></div>
+        ${btn('Join this shuttle', null, '', 'data-act="joinBackup" style="margin-top:12px"')}</div>
+      <div class="card"><div class="row" style="align-items:flex-start"><span class="tile l" style="font-weight:800;font-size:13px;color:var(--blue)">208</span>
+        <div style="flex:1"><div class="between"><span class="b" style="font-size:15px">Night bus · Carris</span><span style="font-weight:800;color:#fff;font-size:15px">02:05</span></div>
+        <div class="between t12 muted" style="font-weight:500;margin-top:3px"><span>Stop: Cais do Sodré</span><span>then 02:35</span></div></div></div>
+        <div class="meta" style="margin-top:12px"><span>${ic('walk', M, 13)}11 min to stop</span><span>${ic('clock', M, 13)}arrive ~02:30</span><span>${ic('ticket', M, 13)}Navegante</span></div>
+        <button class="row t13 b" style="color:var(--teal);margin-top:12px;gap:6px" data-go="walkbus">${ic('nav', T, 14)}Walk me to the stop</button></div></div>` },
+
+  joined: { name: '18 Joined backup shuttle', time: () => '01:34', render: () => `
+    <div class="content">${topRow(null, '<span class="chip t">Seat confirmed</span>')}<h1>You’re on the 02:15 shuttle</h1><p class="sub">It stops at Praça do Areeiro. Leave by 02:04 to walk to the pickup.</p>
+      <div class="card" style="margin-top:16px">
+        <div class="between"><div class="row" style="align-items:flex-start;gap:12px"><span class="dot" style="background:var(--yellow);margin-top:12px"></span><div><div class="muted sb" style="font-size:11px">Pickup · 9 min walk</div><div class="b" style="font-size:15px;margin-top:2px">Cais do Sodré, taxi rank</div></div></div><span class="b" style="font-size:15px">02:15</span></div>
+        <div class="between" style="margin-top:12px"><div class="row" style="align-items:flex-start;gap:12px"><span class="dot" style="background:var(--teal);margin-top:12px"></span><div><div class="muted sb" style="font-size:11px">Your stop</div><div class="b" style="font-size:15px;margin-top:2px">Praça do Areeiro</div></div></div><span class="b" style="font-size:15px">02:41</span></div>
+        <div class="divider"></div>
+        <div class="row" style="align-items:flex-start"><span class="tile l">${ic('car', B, 18)}</span><div><div class="b" style="font-size:15px;margin-bottom:8px">White Ford Transit</div>${plate('77-NX-21')}</div></div>
+        <div class="row t12 muted" style="font-weight:500;margin-top:14px;gap:6px">${ic('ticket', M, 14)}€3.50 · charged now, your seat is confirmed</div></div>
+      ${shareCard('shareBackup', 'Share your trip live', 'Mum and Inês see you from pickup to home')}</div>
+    <div class="footer">${btn('Walk me to the pickup', null, '', 'data-act="pickup" data-trip="backup"')}</div>` },
+
+  walkbus: { name: '20 Walk to the night bus', time: () => '01:52', render: () => `
+    <div class="content">${topRow(null, '<span class="chip t">Next bus 02:05</span>')}${mapBus}
+      <h1 class="h24" style="margin-top:18px">Walk to the 208 stop</h1>
+      <p class="sub" style="font-size:14px">Cais do Sodré, on Av. 24 de Julho by the station entrance. Next bus 02:05, then 02:35. Your Navegante pass covers it.</p>
+      <div class="card" style="margin-top:16px"><div class="row" style="align-items:flex-start"><span class="tile l">${ic('bus', B, 18)}</span><div><div class="b" style="font-size:15px">Carris night bus 208</div><div class="t12 muted" style="font-weight:500;margin:4px 0 8px">Cais do Sodré → Areeiro</div>${plate('208')}</div></div></div></div>
+    <div class="footer">${btn('I’m on the bus', null, '', 'data-act="restart"')}</div>` },
+};
+
+/* ---------------- router ---------------- */
+const phone = document.getElementById('phone');
+let toastTimer;
+function render(dir) {
+  const sc = SCREENS[S.screen];
+  phone.innerHTML = `<div class="screen ${dir === 'back' ? 'back' : ''} ${sc.lock ? 'lock' : ''}">
+    <div class="status ${sc.lock ? 'lock' : ''}"><span>${sc.time()}</span><span class="battery"></span></div>${sc.render()}</div><div class="homebar"></div>`;
+  const c = phone.querySelector('.content'); if (c) c.scrollTop = 0;
+  document.getElementById('jump').value = S.screen;
+  history.replaceState(null, '', '#' + S.screen);
+}
+function go(id) { if (id === S.screen) return render(); S.stack.push(S.screen); S.screen = id; render(); }
+function goBack() { if (!S.stack.length) return; S.screen = S.stack.pop(); render('back'); }
+function toast(msg) {
+  clearTimeout(toastTimer); phone.querySelector('.toast')?.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; phone.appendChild(t);
+  toastTimer = setTimeout(() => t.remove(), 2400);
+}
+function reset(to = 'start') { const keep = S.screen; S = fresh(); S.screen = to; render(keep === to ? undefined : 'back'); }
+
+const ACTIONS = {
+  pick: el => { S.time = el.dataset.time; S.suggested = false; go('drop'); },
+  full: () => toast('This one is full. Waiting lists are not part of this prototype.'),
+  suggestGo: () => { S.time = S.suggestPick; S.suggested = true; go('drop'); },
+  vote: () => { S.voted = true; go('voted'); },
+  myvotes: () => { if (!S.voted) return toast('You haven’t voted yet tonight.'); go(S.time === '02:30' ? 'confirmed' : 'voted'); },
+  pickup: el => { S.trip = el.dataset.trip; go('pickup'); },
+  joinBackup: () => { S.trip = 'backup'; go('joined'); },
+  useBackup: () => { if (S.backup === 'shuttle') { S.trip = 'backup'; go('joined'); } else go('walkbus'); },
+  release: () => { reset('start'); toast('Seat released. Your €3 hold is refunded.'); },
+  restart: () => reset('start'),
+  share: () => toast('Link copied. Send it to your friends.'),
+  call: () => toast('Calling the driver…'),
+  soon: () => toast('Not part of this prototype.'),
+};
+
+phone.addEventListener('click', e => {
+  const el = e.target.closest('[data-go],[data-back],[data-act],[data-set],[data-toggle]');
+  if (!el) return;
+  e.preventDefault();
+  if (el.dataset.set) { const i = el.dataset.set.indexOf(':'), k = el.dataset.set.slice(0, i), v = el.dataset.set.slice(i + 1); S[k] = k === 'rating' ? Number(v) : v; }
+  if (el.dataset.toggle) { S[el.dataset.toggle] = !S[el.dataset.toggle]; }
+  if (el.dataset.back !== undefined) return goBack();
+  if (el.dataset.act) return ACTIONS[el.dataset.act](el);
+  if (el.dataset.go) return go(el.dataset.go);
+  render();
+});
+
+/* facilitator */
+const jump = document.getElementById('jump');
+jump.innerHTML = Object.entries(SCREENS).map(([id, s]) => `<option value="${id}">${s.name}</option>`).join('');
+jump.addEventListener('change', () => { if (['home', 'voted', 'confirmed', 'notrun', 'notif', 'other', 'joined', 'pickup', 'journey', 'safe', 'walkbus'].includes(jump.value)) S.voted = true; go(jump.value); });
+document.querySelectorAll('[data-fac]').forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.fac;
+  if (f === 'reset') return reset('start');
+  S.voted = true; S.time = '02:30'; S.suggested = false; S.outcome = f; go('notif');
+}));
+
+/* start, or open the screen named in the URL */
+const h = location.hash.slice(1);
+if (SCREENS[h]) { if (h !== 'start' && h !== 'search' && h !== 'results') S.voted = true; S.screen = h; }
+render();
+</script>
+</body>
+</html>

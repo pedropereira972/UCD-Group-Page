@@ -815,6 +815,7 @@ select.input { cursor: pointer; }
 .proto-frame iframe { display: block; width: 100%; border: 0; }
 .proto-pdf iframe { height: 820px; background: #525659; }
 .proto-web iframe { height: 920px; background: #f2f5f8; }
+.proto-tall iframe { height: 960px; background: #050b14; }
 @media (max-width: 780px) {
   .proto-pdf iframe { height: 640px; }
   .proto-web iframe { height: 760px; }
