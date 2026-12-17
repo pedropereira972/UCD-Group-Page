@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCD Group · Final delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">UCD</span>UCD Group</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Team &amp; progress</a>
+        <a href="research.html">Interviews</a>
+        <a href="stakeholders.html">Stakeholders</a>
+        <a href="diary.html">Night trips</a>
+        <a href="ci-models.html">CI models</a>
+        <a href="prototypes.html">Prototypes</a>
+        <a href="wizard.html">Wizard of Oz</a>
+        <a href="final.html" aria-current="page">Final delivery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Final delivery</p>
+      <h1 class="hero-title">Night Shuttle Vote</h1>
+      <p class="hero-lead">
+        A shared shuttle home for students after the Metro closes. Students vote for a departure;
+        it runs once enough of them vote and a driver accepts, and they pay €3 only if it runs.
+        If it doesn't fill, a plan B they chose in advance gets them home another way.
+      </p>
+    </header>
+
+    <section class="section" id="video">
+      <header class="header">
+        <p class="eyebrow">Concept</p>
+        <h2 class="section-title">Video prototype</h2>
+      </header>
+      <p class="proto-desc">
+        One night out, two endings. Rita is in Bairro Alto when the last Metro leaves; she votes for a shuttle home,
+        and we follow her when it runs and when it doesn't fill. Made from the screens of our high-fidelity prototype.
+      </p>
+      <div class="final-video">
+        <video controls preload="metadata" poster="final/video-poster.jpg">
+          <source src="final/video-prototype.mp4" type="video/mp4">
+          <a href="final/video-prototype.mp4">Download the video prototype (MP4)</a>
+        </video>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <header class="header">
+        <p class="eyebrow">Final prototype test · 4 students · 10–12 Dec</p>
+        <h2 class="section-title">Results</h2>
+      </header>
+      <div class="final-stats">
+        <div class="final-stat"><span class="final-stat-num">90.6</span><span class="final-stat-label">SUS score out of 100 (8-item version)</span></div>
+        <div class="final-stat"><span class="final-stat-num">12/12</span><span class="final-stat-label">tasks completed without help</span></div>
+        <div class="final-stat"><span class="final-stat-num">4.5/5</span><span class="final-stat-label">likely to use it on a night out (3.3 in round 1)</span></div>
+        <div class="final-stat"><span class="final-stat-num">4.5/5</span><span class="final-stat-label">trust sharing a car with verified students</span></div>
+      </div>
+      <p class="wz-text final-more">
+        Still to fix: asked for a backup right after voting, 3 of 4 thought they were booking a car.
+        <a href="wizard.html#hi-fi">Full results of all three test rounds →</a>
+      </p>
+    </section>
+
+    <section class="section" id="evolution">
+      <header class="header">
+        <p class="eyebrow">Three prototypes, three tests</p>
+        <h2 class="section-title">What changed, round by round</h2>
+      </header>
+      <div class="wz-scroll">
+        <table class="wz-table final-evo">
+          <thead>
+            <tr><th></th><th>Round 1 · Paper</th><th>Round 2 · Interactive</th><th>Round 3 · Hi-fi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Where does it stop?</td><td><span class="dot bad"></span>One drop-off; 2 of 3 asked</td><td><span class="dot good"></span>Route with all its stops</td><td><span class="dot good"></span>Your stop, matched to your search</td></tr>
+            <tr><td>Will it run, in time?</td><td><span class="dot bad"></span>Result 30 min before leaving</td><td><span class="dot mid"></span>Backup chosen before voting</td><td><span class="dot good"></span>Told by 01:30, with a reminder</td></tr>
+            <tr><td>If it doesn't fill</td><td><span class="dot mid"></span>A list of options; 2 of 3 got home</td><td><span class="dot bad"></span>Dead ends; 0 of 2 got home</td><td><span class="dot good"></span>Real options in the app; 4 of 4</td></tr>
+            <tr><td>Votes or seats?</td><td><span class="dot bad"></span>"8 people or 8 buses?"</td><td><span class="dot mid"></span>13/15 votes, still unclear</td><td><span class="dot good"></span>Seats taken and votes needed</td></tr>
+            <tr><td>Can I trust the ride?</td><td><span class="dot bad"></span>Car with strangers; 0 of 3</td><td><span class="dot bad"></span>No vehicle or co-rider details</td><td><span class="dot good"></span>Verified students, plate, live sharing</td></tr>
+            <tr class="final-evo-score"><td>Likely to use it (1–5)</td><td>3.3</td><td>3.5</td><td>4.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="final-key"><span><span class="dot bad"></span>Broke in testing</span><span><span class="dot mid"></span>Partly worked</span><span><span class="dot good"></span>Worked</span></p>
+      <p class="wz-text">
+        See every prototype on the <a href="prototypes.html">Prototypes</a> page, including the final one as a working web app.
+      </p>
+    </section>
+
+    <section class="section" id="sustainability">
+      <header class="header">
+        <p class="eyebrow">Sustainable interaction design</p>
+        <h2 class="section-title">Why it's sustainable</h2>
+      </header>
+      <div class="wz-plan">
+        <div class="wz-plan-card">
+          <h3>Through design</h3>
+          <ul class="stake-list">
+            <li>One shared van replaces many solo taxi and Uber rides home; 8 of the 12 students we interviewed get home at night by taxi, Uber or car.</li>
+            <li>A shuttle only runs when enough people vote, so no empty vans at 03:00.</li>
+            <li>€3 a seat, instead of the €12–15 participants pay for a solo Uber.</li>
+          </ul>
+        </div>
+        <div class="wz-plan-card">
+          <h3>In design</h3>
+          <ul class="stake-list">
+            <li>It runs on the phone students already carry; no new hardware at stops.</li>
+            <li>It books existing vehicles and drivers, not a new fleet.</li>
+            <li>Live location is shared only during the trip, and stops when you arrive.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="presentation">
+      <header class="header header-row">
+        <div>
+          <p class="eyebrow">Final presentation</p>
+          <h2 class="section-title">Slides</h2>
+        </div>
+        <a class="proto-open" href="final/Night-Shuttle-Vote-Final-Presentation.pptx" download>Download slides (PowerPoint) ↓</a>
+      </header>
+      <p class="proto-desc">
+        Our 10-minute pitch: the problem, the concept and video, how the design changed across the three prototypes,
+        a demo of the final prototype, and the results. The video prototype is embedded on slide 3.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <header class="topbar">
@@ -21,6 +21,7 @@
         <a href="ci-models.html">CI models</a>
         <a href="prototypes.html">Prototypes</a>
         <a href="wizard.html" aria-current="page">Wizard of Oz</a>
+        <a href="final.html">Final delivery</a>
       </nav>
     </div>
   </header>
@@ -31,51 +32,17 @@
       <h1 class="hero-title">Wizard of Oz tests</h1>
       <p class="hero-lead">
         How students got on with Night Shuttle Vote. A teammate (the Wizard) played the system by hand,
-        so we could test voting, notifications and the shuttle before building them. One round per prototype;
-        participants are described, never named.
+        so we could test voting, notifications and the shuttle before building them. One round per prototype,
+        three in total, and a usability questionnaire (SUS) after the last one. Participants are described, never named.
       </p>
       <nav class="wz-jump" id="jump" aria-label="Rounds"></nav>
     </header>
 
     <div id="rounds"></div>
 
-    <section class="section wz-round" id="final">
-      <header class="header">
-        <p class="eyebrow">Next · Final prototype</p>
-        <h2 class="section-title">Evaluation plan</h2>
-      </header>
-      <p class="wz-summary">
-        How we will test the high-fidelity prototype. We'll use the same tasks as rounds 1 and 2,
-        so all three rounds can be compared.
-      </p>
-      <div class="wz-plan">
-        <div class="wz-plan-card">
-          <h3>Who</h3>
-          <p>5 students who go out at night in Lisbon: 3 new, 2 from earlier rounds. We'll include women and students living outside the centre.</p>
-        </div>
-        <div class="wz-plan-card">
-          <h3>How</h3>
-          <p>A moderated test of the high-fidelity prototype, thinking aloud. The same 3 tasks, plus suggesting your own departure time, which we haven't tested yet.</p>
-        </div>
-        <div class="wz-plan-card">
-          <h3>What we measure</h3>
-          <p>Task success and time, problems by severity, a SUS questionnaire, likelihood to use (1–5) and "would you choose it over Uber?"</p>
-        </div>
-        <div class="wz-plan-card">
-          <h3>Success means</h3>
-          <p>4 of 5 find another way home without help, a SUS score of 68 or more, and an average likelihood to use of 4 or more.</p>
-        </div>
-      </div>
-      <h3 class="wz-sub">What the final prototype changes</h3>
-      <ol class="stake-list">
-        <li>A backup that works: a shuttle you can join that stops near home, and the nearest night bus with its stop and time.</li>
-        <li>Strict status words: "Enough votes" is not "Shuttle confirmed", and 15 means seats.</li>
-        <li>A safe pickup: the exact meeting point, the vehicle's plate and colour, and live trip sharing.</li>
-      </ol>
-    </section>
   </main>
 
-  <script src="wizard.js?v=2"></script>
+  <script src="wizard.js?v=3"></script>
   <script>
     function make(tag, className, text) {
       const el = document.createElement(tag);
@@ -164,13 +131,25 @@
 
       sec.append(make("h4", "wz-mini", "What worked well"), list(r.worked, "ul"));
       sec.append(make("h4", "wz-mini", "Debrief highlights"), table(["Question", "Across participants"], r.debrief, "wz-qa"));
+      if (r.sus) {
+        sec.append(sub("Usability questionnaire (SUS)"));
+        const stat = make("div", "wz-stat");
+        stat.append(make("span", "wz-stat-num", r.sus.mean), make("span", "wz-stat-label", "average score out of 100"));
+        sec.append(stat, make("p", "wz-text", r.sus.note));
+        sec.append(make("h4", "wz-mini", "Answers (1 = strongly disagree · 5 = strongly agree)"), table(r.sus.cols, r.sus.rows, "wz-sus"));
+        sec.append(make("h4", "wz-mini", "Extra questions"), table(r.sus.extraCols, r.sus.extra));
+      }
+      if (r.goals) {
+        sec.append(sub("Did we meet the goals of our evaluation plan?"),
+          table(["Goal", "Planned", "What happened", "Met?"], r.goals, "wz-goals"));
+      }
       sec.append(sub("Key insights"), list(r.insights, "ol"));
 
       if (r.comparison) {
-        sec.append(sub("Compared with round 1"),
-          table(["Round 1 problem", "Change in this prototype", "Result"], r.comparison));
+        sec.append(sub(r.comparisonTitle || "Compared with round 1"),
+          table(r.comparisonCols || ["Round 1 problem", "Change in this prototype", "Result"], r.comparison));
       }
-      if (r.next) sec.append(sub("Changes before the next test"), list(r.next, "ol"));
+      if (r.next) sec.append(sub(r.nextTitle || "Changes before the next test"), list(r.next, "ol"));
 
       sec.append(sub("Session records"));
       r.sessions.forEach((s) => sec.append(session(s)));
@@ -184,9 +163,6 @@
       jump.append(a);
     });
     document.getElementById("rounds").append(...ROUNDS.map(round));
-    const plan = make("a", "pill", "Final prototype plan");
-    plan.href = "#final";
-    jump.append(plan);
   </script>
 </body>
 </html>

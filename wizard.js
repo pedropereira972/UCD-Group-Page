@@ -292,4 +292,190 @@ const ROUNDS = [
       },
     ],
   },
+  {
+    id: "hi-fi",
+    eyebrow: "Round 3 · High-fidelity prototype",
+    title: "Final prototype test",
+    note: "",
+    summary:
+      "We tested the high-fidelity prototype with 4 students. All of them voted for a shuttle, and when it didn't run, all 4 found another way home in the app. Afterwards each filled in a usability questionnaire (SUS).",
+    facts: [
+      ["Method", "Wizard of Oz test with an on-screen prototype (formative evaluation), then a SUS questionnaire"],
+      ["Prototype", "Night Shuttle Vote, high fidelity, designed in Penpot"],
+      ["Dates", "10–11 Dec 2026 (tests) · 12 Dec 2026 (questionnaire)"],
+      ["Place", "Café in Bairro Alto"],
+      ["Participants", "4 students (3 we had interviewed before, 1 new)"],
+      ["Session length", "About 15 min each"],
+      ["Consent", "Signed by all participants"],
+    ],
+    method:
+      "Participants used the clickable high-fidelity prototype. A team member acted as the Wizard and produced the system responses the prototype doesn't have: the vote outcome (shuttle runs or didn't fill) and the driver's arrival. We recorded task completion, time per task, problems with severity, exact quotes and debrief answers. Afterwards each participant filled in a SUS questionnaire with three extra questions.",
+    wizard: [
+      "Live vote counts",
+      "Notifications: \"Your shuttle runs!\" and \"didn't fill\"",
+      "The shuttle's live position and arrival time",
+      "The shared-car group and the driver",
+    ],
+    tasks: [
+      ["1. Vote for a shuttle", "\"It's Friday, 00:45. You're at a bar in Bairro Alto and live in Areeiro. The Metro closes at 01:00. Sort out your way home.\"", "1 → 8", "Votes for a shuttle and time without help"],
+      ["2. The shuttle runs", "\"It's now 01:58. Your phone buzzes.\"", "15 → 16", "Knows where and when to be for pickup"],
+      ["3. It won't run: backup plan", "\"Same night, but this time something else happens.\"", "17 → 20", "Finds another way home in the app"],
+    ],
+    participantCols: ["Participant", "Description", "Goes out at night", "Usual way home at night", "Interviewed before?"],
+    participants: [
+      ["P1", "Erasmus student living in Areeiro", "4–5×/month", "Uber, night bus", "Yes"],
+      ["P2", "Master's student living in São Sebastião", "2–3×/month", "Lime/Bolt scooter, night bus, Uber", "Yes"],
+      ["P3", "International student living in Lisbon", "6–7×/month", "Walks, Uber, night bus", "Yes"],
+      ["P4", "Erasmus student living in Santos", "4–5×/month", "Walks, night bus, Uber", "No"],
+    ],
+    completion: [
+      ["P1", "✓", "✓", "✓"],
+      ["P2", "✓", "✓", "✓"],
+      ["P3", "✓", "✓", "✓"],
+      ["P4", "✓", "✓", "✓"],
+    ],
+    totals: ["4/4", "4/4", "4/4"],
+    resultText:
+      "All 4 participants voted for a shuttle and followed the \"shuttle runs\" path without help. When the shuttle didn't fill, 4 of 4 found another way home in the app: the night bus (P1), another shuttle that stops near home (P2) and a car shared with verified students (P3). The main problem left is setting up the backup plan right after voting, which 3 of 4 found confusing.",
+    problems: [
+      ["Asked for a backup right after voting, participants thought they were booking a car instead of the shuttle", "9", "3/4 (P1, P2, P4)", 3, "\"Why do I have to choose a car or a night bus after I voted for a shuttle?\" (P1)"],
+      ["Too many steps to get a shuttle (location, vote, backup, payment); wants these set by default", "All", "1/4 (P2)", 2, "\"Is these all set as default? Cause if I'd be drunk on a night out I'll probably press continue all the time and mess it up\" (P2)"],
+      ["Wants to see how many people voted, live, on each step", "4", "1/4 (P1)", 1, "\"Would be nice to see how many seats are taken?\" (P1)"],
+      ["The last screens seem to repeat, so the participant thought something went wrong", "20", "1/4 (P3)", 1, "\"Why am I starting it from the beginning? Did I do something wrong?\" (P3)"],
+    ],
+    worked: [
+      "Live location, and sharing the trip live with family or friends, made participants trust the idea.",
+      "4 of 4 found another way home in the app when the shuttle didn't fill (0 of 2 in round 2).",
+      "4 of 4 would choose it over Uber if it is cheaper and safer.",
+      "Average likelihood to use: 4.5 out of 5 (3.3 in round 1, 3.5 in round 2).",
+    ],
+    debrief: [
+      ["Most confusing moment?", "3/4: being asked for a car or night bus right after voting for a shuttle (P1, P4) and the number of steps (P2); P3: the screens repeating at the end"],
+      ["Why this over Uber?", "4/4: lower price; P2 and P3 also feel safer with fellow students; P4 \"if it would actually run\""],
+      ["Average likelihood to use (1–5)", "4.5 (P1: 5, P2: 5, P3: 4, P4: 4)"],
+    ],
+    sus: {
+      note:
+        "Our questionnaire used 8 of the 10 standard SUS statements (it left out \"most people would learn to use this app very quickly\" and \"I felt very confident using this app\"). We scored it the SUS way and rescaled it to 0–100, so it is close to, but not exactly, a standard SUS score.",
+      cols: ["Participant", "Use it frequently", "Unnecessarily complex", "Easy to use", "Need technical support", "Well integrated", "Too inconsistent", "Very difficult to use", "Needed to learn a lot", "Score"],
+      rows: [
+        ["P1", 5, 2, 4, 2, 4, 1, 2, 1, "84.4"],
+        ["P2", 5, 2, 4, 1, 5, 2, 1, 1, "90.6"],
+        ["P3", 5, 2, 4, 1, 5, 1, 1, 1, "93.8"],
+        ["P4", 4, 1, 5, 2, 5, 1, 1, 1, "93.8"],
+      ],
+      mean: "90.6",
+      extraCols: ["Participant", "If your shuttle didn't fill, what would you do?", "Trust sharing a car with verified students (1–5)", "Likely to use it on a night out (1–5)"],
+      extra: [
+        ["P1", "Share a car with verified students through the app", 5, 5],
+        ["P2", "Take the night bus", 4, 4],
+        ["P3", "Wait for my backup time or join another shuttle", 4, 5],
+        ["P4", "Share a car with verified students through the app", 5, 4],
+        ["Average", "", "4.5", "4.5"],
+      ],
+    },
+    goals: [
+      ["Participants", "5 students", "4 students", "Partly"],
+      ["Find another way home without help", "4 of 5", "4 of 4", "Yes"],
+      ["SUS score", "68 or more", "90.6 (8-item version)", "Yes"],
+      ["Average likelihood to use", "4 or more", "4.5", "Yes"],
+      ["Extra task: suggest your own departure time", "Test it", "Not tested in these sessions", "No"],
+    ],
+    insights: [
+      "The backup now works. In round 2, 0 of 2 got home through the app when the shuttle didn't fill; now 4 of 4 did, each choosing a different way home.",
+      "What's left to fix is when we ask for the backup. Asked right after voting, 3 of 4 thought they were booking a car. The screen has to say it's only a plan B in case the shuttle doesn't run.",
+      "Trust comes from what students can see: live location, trip sharing and verified co-riders. Trust in sharing a car went from 0 of 3 saying a clear yes in round 1 to 4.5 out of 5.",
+      "A tired student at 2am needs fewer steps: home, payment and backup should be set once and remembered.",
+    ],
+    comparisonTitle: "Compared with round 2",
+    comparisonCols: ["Round 2 problem", "Change in this prototype", "Result"],
+    comparison: [
+      ["Backup options were dead ends (2/2)", "Join a confirmed shuttle that stops near home; night bus with stop, walk and departure in the app; car shared with verified students", "Solved: 4/4 got home in the app"],
+      ["\"Confirmed\" meant two things (P2)", "Separate \"Enough votes\" and \"Shuttle confirmed\" labels, and a status list after voting", "No participant raised it"],
+      ["Votes vs seats unclear at 15/15 (P2)", "\"Seats: 11 of 15 taken\" and \"runs from 10 votes\"", "Mostly solved; P1 wants the live count on every step"],
+      ["Night bus left the app (P1)", "Nearest night bus, stop, walking time and next departure inside the app", "Solved: P1 chose the night bus in the app"],
+      ["Drop-off defaulted to the last stop (P2)", "The stop that matches your search is picked for you", "No participant raised it"],
+      ["No exact pickup point or vehicle details (2/2)", "Meeting point on a map, van, plate and driver, live trip sharing", "Solved: live location and sharing built trust"],
+    ],
+    nextTitle: "What we would change next",
+    next: [
+      "Explain the backup step: say it is only a plan B in case the shuttle doesn't run, and that nothing is booked.",
+      "Set home, payment method and backup once and remember them, so a vote takes as few taps as possible.",
+      "Show the live number of votes and seats on every step.",
+      "Fix the end of the backup flow so the screens don't seem to start over.",
+      "Test suggesting your own departure time, which these sessions didn't cover.",
+    ],
+    sessions: [
+      {
+        id: "P1",
+        sub: "10 Dec · 3rd version (hi-fi)",
+        tasks: [
+          ["1. Vote for a shuttle", "Yes", "5", "Got confused on screen 9: why is a car waiting for her if she takes the shuttle?"],
+          ["2. The shuttle runs", "Yes", "6", "Understood the confirmation and pickup time"],
+          ["3. It won't run", "Yes", "4", "Option chosen: wait for the night bus"],
+        ],
+        problems: [
+          ["4", "Wants to see how many people voted for the option (live counting)", "\"Would be nice to see how many seats are taken?\"", 1, "Add the number of votes on each step"],
+          ["9", "Confused by setting up a backup; didn't understand the idea at first", "\"Why do I have to choose a car or a night bus after I voted for a shuttle?\"", 1, "Make the screen clearer"],
+        ],
+        debrief: [
+          ["Most confusing moment?", "Didn't understand whether, after voting for a shuttle, she takes it or has to get a car ride"],
+          ["Why this over Uber?", "Would gladly choose it if it saves money"],
+          ["How likely to use it (1–5)?", "5"],
+        ],
+      },
+      {
+        id: "P2",
+        sub: "10 Dec · 3rd version (hi-fi)",
+        tasks: [
+          ["1. Vote for a shuttle", "Yes", "6", ""],
+          ["2. The shuttle runs", "Yes", "4", ""],
+          ["3. It won't run", "Yes", "6", "Option chosen: join another shuttle that goes close to home"],
+        ],
+        problems: [
+          ["9", "Confused by the backup plan", "\"Do I have to decide if I take the shuttle or the car?\"", 3, "Make the screen clearer"],
+          ["All", "Too many steps to get a shuttle (location, voting, backup, payment)", "\"Is these all set as default? Cause if I'd be drunk on a night out I'll probably press continue all the time and mess it up\"", 2, "Set payment, home location and backup by default"],
+        ],
+        debrief: [
+          ["Most confusing moment?", "Why there are so many steps to get home"],
+          ["Why this over Uber?", "Lower price, and safe to go with fellow students"],
+          ["How likely to use it (1–5)?", "5"],
+        ],
+      },
+      {
+        id: "P3",
+        sub: "11 Dec · 3rd version (hi-fi)",
+        tasks: [
+          ["1. Vote for a shuttle", "Yes", "5", ""],
+          ["2. The shuttle runs", "Yes", "4", ""],
+          ["3. It won't run", "Yes", "5", "Option chosen: share a car with verified students"],
+        ],
+        problems: [
+          ["20", "The screens seem to repeat", "\"Why am I starting it from the beginning? Did I do something wrong?\"", 1, "Make the screen clearer"],
+        ],
+        debrief: [
+          ["Most confusing moment?", "The screens repeating at the end"],
+          ["Why this over Uber?", "Feels safer, and costs less"],
+          ["How likely to use it (1–5)?", "4"],
+        ],
+      },
+      {
+        id: "P4",
+        sub: "11 Dec · 3rd version (hi-fi)",
+        tasks: [
+          ["1. Vote for a shuttle", "Yes", "6", ""],
+          ["2. The shuttle runs", "Yes", "5", ""],
+          ["3. It won't run", "Yes", "6", ""],
+        ],
+        problems: [
+          ["9", "Confused by the car ride on the screen when she thought she was getting a shuttle", "\"Did I just required a ride? I thought I was voting for a bus\"", 1, "Make the screen clearer"],
+        ],
+        debrief: [
+          ["Most confusing moment?", "Suddenly landing on the car ride screen without knowing where it came from"],
+          ["Why this over Uber?", "If it actually runs: the shuttles come, the fee is lower, and the shared car has verified people"],
+          ["How likely to use it (1–5)?", "4"],
+        ],
+      },
+    ],
+  },
 ];
